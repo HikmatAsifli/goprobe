@@ -168,7 +168,7 @@ func (s *Scanner) scanPort(ctx context.Context, target string, port int) Result 
 	result.Service = getServiceName(port)
 
 	// Attempt banner grabbing with timeout
-	conn.SetReadDeadline(time.Now().Add(500 * time.Millisecond))
+	_ = conn.SetReadDeadline(time.Now().Add(500 * time.Millisecond))
 	banner := make([]byte, 1024)
 	n, _ := conn.Read(banner)
 	if n > 0 {

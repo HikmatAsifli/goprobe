@@ -7,7 +7,7 @@ import (
 
 // Grab - Perform banner grabbing with timeout
 func Grab(conn net.Conn, timeout time.Duration) string {
-	conn.SetReadDeadline(time.Now().Add(timeout))
+	_ = conn.SetReadDeadline(time.Now().Add(timeout))
 
 	buff := make([]byte, 4096)
 	n, err := conn.Read(buff)
@@ -42,7 +42,7 @@ func SendProbe(conn net.Conn, protocol string) error {
 		return nil
 	}
 
-	conn.SetWriteDeadline(time.Now().Add(2 * time.Second))
+	_ = conn.SetWriteDeadline(time.Now().Add(2 * time.Second))
 	_, err := conn.Write(probe)
 	return err
 }

@@ -43,7 +43,7 @@ func init() {
 	rootCmd.Flags().BoolVar(&jsonOutput, "json", false, "Output in JSON format")
 	rootCmd.Flags().BoolVarP(&verbose, "verbose", "v", false, "Verbose output")
 
-	rootCmd.MarkFlagRequired("target")
+	_ = rootCmd.MarkFlagRequired("target")
 }
 
 func runScan(cmd *cobra.Command, args []string) {
